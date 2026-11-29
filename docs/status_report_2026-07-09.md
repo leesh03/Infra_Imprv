@@ -1,6 +1,6 @@
 # 셔틀버스 회차 경로 계획 — 종합 현황 보고서
 
-> 작성일: 2026-07-09 · 대상 프로젝트: `c:\Users\leesh\Intra_Imprv\simulation`
+> 작성일: 2026-07-09 · 대상 프로젝트: `simulation/`(재정리 전 경로)
 > 이 문서는 현재까지의 전체 진행 상황을 한 곳에 정리한다. 이전 보고서
 > (`cma_es_investigation_2026-07-08.md`, `path_optimization_deep_plan_2026-07-08.md`)의
 > 후속·통합판이다.
