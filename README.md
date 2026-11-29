@@ -352,5 +352,3 @@ Arduino와 회로 부품은 팀에서 가지고 있던 것을 썼고, 3D 프린�
 ├── docs/                 알고리즘 명세, 설계 보고서, README용 이미지
 └── misc_utils/           초기 설정, 진단, 시각화 스크립트 (결과는 outputs/)
 ```
-
-| 차량 제원과 설정                        | [config.yaml](project_core/config.yaml), [vehicle_spec.json](project_core/config/vehicle_spec.json)                                                                                                                                                  |
