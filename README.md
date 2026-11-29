@@ -353,16 +353,4 @@ Arduino와 회로 부품은 팀에서 가지고 있던 것을 썼고, 3D 프린�
 └── misc_utils/           초기 설정, 진단, 시각화 스크립트 (결과는 outputs/)
 ```
 
-`project_core/config.yaml`은 `../data/`를 상대 경로로 읽습니다. `project_core/`와 `data/`는
-지금처럼 저장소 최상위에 두고, `project_core/`의 내부 구조도 유지해 주세요.
-
-| 찾는 내용                               | 위치                                                                                                                                                                                                                                               |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3D 프린팅용 모델                        | [road1.stl](3D_models/road1.stl) (아래 경사로), [road2.stl](3D_models/road2.stl) (윗 경사로), [m_spot.stl](3D_models/m_spot.stl) (회차 공간), [bus.stl](3D_models/bus.stl) (셔틀버스)                                                                  |
-| 노면 마킹 구역                          | [zones_keepright.png](solution_steps/step5_keepright_exit/zones_keepright.png) (그린 스크립트: [draw_zones.py](misc_utils/draw_zones.py))                                                                                                            |
-| 발표에서 채택한 경로                    | [reference_path_keepright.json](solution_steps/step5_keepright_exit/reference_path_keepright.json) ([DXF](solution_steps/step5_keepright_exit/reference_path_keepright.dxf), [DWG](solution_steps/step5_keepright_exit/reference_path_keepright.dwg)) |
-| 경계 위반이 없는 경로 (우측통행 미반영) | [reference_path_wheelmodel.json](solution_steps/step4_hybrid_astar_wheelmodel/reference_path_wheelmodel.json)                                                                                                                                       |
-| Hybrid A\* 구현                         | [hybrid_astar.py](solution_steps/step1_hybrid_astar_bodymodel/hybrid_astar.py)                                                                                                                                                                      |
-| 알고리즘 설명                           | [final_algorithm_spec.md](docs/final_algorithm_spec.md)                                                                                                                                                                                             |
-| 경로 설계 보고서                        | [path_design_report.md](docs/path_design_report.md)                                                                                                                                                                                                 |
 | 차량 제원과 설정                        | [config.yaml](project_core/config.yaml), [vehicle_spec.json](project_core/config/vehicle_spec.json)                                                                                                                                                  |
