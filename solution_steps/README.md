@@ -1,31 +1,19 @@
-# 회차 경로 계획 — 해결 과정 5단계 아카이브
+# 회차 경로를 찾은 과정 (1~5단계)
 
-∧자 분기점 셔틀버스 회차(아래 경사로 진입 → 회차 → 윗 경사로 진출) 경로를
-찾아온 전체 과정을 5개 단계로 정리한 아카이브입니다. 각 단계 폴더에는 그
-단계의 대표 결과 이미지와, 그 결과를 만든 스크립트·데이터·리포트를 함께
-넣었습니다.
+각 단계의 코드, 데이터, 결과 그림을 모았습니다. 단계 번호는 최종 발표와
+[설계 보고서](../docs/path_design_report.md)의 순서와 같습니다.
 
-> ⚠️ **아카이브(보존)용 폴더입니다.** 스크립트들은 원래 `simulation/` 트리에서
-> `from envs...`, `from planning...` 식으로 import하고 실행되도록 되어 있었기
-> 때문에, 이 폴더로 옮긴 뒤에는 **그 자리에서 바로 재실행되지 않습니다**
-> (import 경로가 깨짐). 다시 돌리려면 원래 위치로 되돌리거나 경로를 고쳐야
-> 합니다. 공용 인프라(`simulation/envs`, `kinematics`, `geometry`의 파서류,
-> `config` 등)와 폐기된 RL(PPO) 관련 파일은 여러 단계에 걸쳐 쓰이거나 이
-> 5단계에 속하지 않으므로 원래 자리에 그대로 두었습니다.
+| 단계 | 폴더 | 결과 그림 | 결과 |
+| :-: | --- | --- | --- |
+| 1 | [step1_hybrid_astar_bodymodel](step1_hybrid_astar_bodymodel/) | `full_path_check.png` | 차체 기준 Hybrid A\*: 전환 28회, 120.6m |
+| 2 | [step2_switch_repair](step2_switch_repair/) | `reference_path_repaired.png` | 불필요한 전환 제거: 28회 → 26회 |
+| 3 | [step3_cma_es_fromscratch](step3_cma_es_fromscratch/) | `cma_path.png` | CMA-ES로 처음부터 탐색: **실패** |
+| 4 | [step4_hybrid_astar_wheelmodel](step4_hybrid_astar_wheelmodel/) | `hybrid_astar_wheelmodel.png` | 바퀴 기준 Hybrid A\*: 전환 4회, 62.6m, 바퀴의 경계 위반 없음 |
+| 5 | [step5_keepright_exit](step5_keepright_exit/) | `keepright_exit.png` | 우측통행 반영, 발표 채택안: 62.9m, **제약 위반 있음** |
 
-## 단계 개요
+실제로 작업한 순서는 1 → 3 → 2 → 4 → 5입니다. 3단계에서 CMA-ES로 전체 경로를 찾는 데
+실패한 뒤, 2단계에서는 1단계 경로의 전환 지점 주변만 CMA-ES로 다듬었습니다.
 
-| 단계 | 폴더 | 대표 결과 이미지 | 핵심 결과 |
-|---|---|---|---|
-| 1 | `step1_switch_repair` | `reference_path_repaired.png` | 국소 방향전환 제거: 방향전환 28→26 |
-| 2 | `step2_hybrid_astar_bodymodel` | `full_path_check.png` | 원본 Hybrid A*(차체 충돌모델): 403 웨이포인트, 방향전환 28회 |
-| 3 | `step3_cma_es_fromscratch` | `cma_path.png` | CMA-ES 처음부터 탐색: **실패**(좁은 통로 통과 못 함) |
-| 4 | `step4_hybrid_astar_wheelmodel` | `hybrid_astar_wheelmodel.png` | 바퀴(축거) 충돌모델로 재실행: 방향전환 5회, 길이 120.6→62.6m |
-| 5 | `step5_keepright_exit` | `keepright_exit.png` | **최종 채택** — 우측통행 진출 반영본 |
-
-## 시간 순서 참고
-실제 작업 순서는 2 → 3 → 1 → 4 → 5 였습니다(단계 번호는 사용자가 지정한
-발표/설명 순서). 즉 원본 Hybrid A*(2)로 첫 경로를 얻은 뒤, CMA-ES를 처음부터
-돌려봤다가(3) 실패하고, 대신 기존 경로의 방향전환을 국소적으로 제거(1)했으며,
-근본 원인이 과도하게 조인 차체 충돌모델임을 밝혀 바퀴 모델로 재설계(4)하고,
-마지막으로 진출 구간을 우측통행에 맞춰 다듬어(5) 최종본을 확정했습니다.
+> 이 폴더의 스크립트는 기록용입니다. 예전 `simulation/` 폴더 구조에 맞춰져 있어 대부분 현재
+> 위치에서 실행되지 않습니다. 실행하려면 폴더를 재정리하기 전 커밋(`8312ce3`)을
+> 별도 폴더에 꺼내 사용하세요.

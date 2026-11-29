@@ -1,10 +1,10 @@
-# docs — 문서·발표자료
+# 문서
 
-프로젝트 전체(여러 단계를 아우르는)를 설명하는 문서와 발표자료입니다.
+- [final_algorithm_spec.md](final_algorithm_spec.md) — 알고리즘 명세. 바퀴 기준 Hybrid A\*, 양방향 탐색, 우측통행, 한계와 향후 과제
+- [path_design_report.md](path_design_report.md) — 경로 설계 보고서. 1~5단계의 과정과 성능 평가
+- [status_report_2026-07-09.md](status_report_2026-07-09.md) — 2026-07-09 기준 진행 상황. 5단계를 확정하기 전의 기록
+- `images/` — 루트 README에 쓰는 이미지
 
-- `final_algorithm_spec.md` — **최종 채택 알고리즘 명세**(Hybrid A* 바퀴 충돌모델 + 양방향 접합, 우측통행 반영)
-- `status_report_2026-07-09.md` — 종합 현황 보고서(이전 보고서들의 통합판)
-- `ideal_path.png` — 초기 이상 경로 개념도
-- `융합창의공학프로젝트 4조(명지야호~) 개념설계 발표자료.pdf` — 개념설계 발표자료
-
-> 단계별 상세 리포트는 각 `solution_steps/stepN_*/` 폴더 안에 함께 있습니다.
+각 단계의 세부 보고서는 [solution_steps/](../solution_steps/)의 단계별 폴더에 있습니다. 문서의
+본문에 나오는 `simulation/`과 `reports/`는 재정리하기 전의 경로입니다. 발표 원본은 저장소에
+포함하지 않습니다.
